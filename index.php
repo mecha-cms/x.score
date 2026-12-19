@@ -1,11 +1,15 @@
 <?php namespace x\score;
 
+use Hook;
+use function _size, _type, i;
+use function date, memory_get_usage, microtime;
+
 function content($content) {
     if (!$content) {
         return $content;
     }
-    $text = \i('This web page took %.5f seconds to render and used %s of memory on %s, at %s.', [(\microtime(true) - $_SERVER['REQUEST_TIME_FLOAT']) / 1000, \size(\memory_get_usage(true)), \date('F j, Y'), \date('h:i:s A')]);
-    $type = \type();
+    $text = i('This web page took %.5f seconds to render and used %s of memory on %s, at %s.', [(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT']) / 1000, _size(memory_get_usage(true)), date('F j, Y'), date('h:i:s A')]);
+    $type = _type();
     if (!$type || 'application/json' === $type) {
         return $content;
     }
@@ -36,4 +40,4 @@ function content($content) {
     return $content;
 }
 
-\Hook::set('content', __NAMESPACE__ . "\\content", 1000.1);
+Hook::set('content', content(...), 1000.1);
